@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191922" />
+    <title>Nocturne II · Última Frequência</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="world" aria-label="Mundo em terceira pessoa"></canvas>
+    <div id="cover">
+      <div class="cover-shade"></div>
+      <header class="mast">
+        <span class="antenna">◉</span> ESTAÇÃO SANTA ÍRIA <i></i>
+        <span>FM 88.4</span>
+      </header>
+      <main class="cover-main">
+        <div class="eyebrow"><b></b> SOBREVIVÊNCIA EM TERCEIRA PESSOA</div>
+        <h1>NOCTURNE<span>II</span></h1>
+        <div class="subtitle">Última frequência</div>
+        <nav id="homeNav" hidden>
+          <button class="primary" data-do="new">Jogar <span>⟶</span></button
+          ><button data-do="continue">Continuar <span>→</span></button>
+          <div class="navline">
+            <button data-do="settings">Configurações</button
+            ><button data-do="controls">Controles</button
+            ><button data-do="credits">Créditos</button>
+          </div>
+        </nav>
+        <div id="loading">
+          <div>Preparando a transmissão <span id="percent">0%</span></div>
+          <div class="loadtrack"><i></i></div>
+        </div>
+      </main>
+      <div class="coverfoot">
+        <span><b class="live"></b> CANAL DE EMERGÊNCIA</span>
+        <div class="wave"></div>
+        <span>88.4 <em>MHz</em></span>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="vitals">
+        <div class="zone"><b class="live"></b><span id="district"></span></div>
+        <div class="meter">
+          <b>VIDA</b><i><u id="life"></u></i><strong id="hp"></strong>
+        </div>
+        <div class="meter energy">
+          <b>FÔLEGO</b><i><u id="stamina"></u></i>
+        </div>
+      </div>
+      <div class="objective">
+        <small>◇ &nbsp; TRANSMISSÃO ATIVA</small
+        ><strong id="missionName"></strong><span id="missionText"></span>
+      </div>
+      <div id="waypoint"></div>
+      <div id="interact" hidden></div>
+      <div id="toast" role="status"></div>
+      <div id="cross" hidden></div>
+      <div id="hotwrap">
+        <div id="equipped"></div>
+        <div id="hotbar"></div>
+      </div>
+      <div id="fps"></div>
+      <div id="wound"></div>
+    </div>
+    <div id="overlay" hidden>
+      <section
+        id="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="panelTitle"
+      ></section>
+    </div>
+    <script>
+      if (location.protocol === "file:") {
+        document.getElementById("loading").textContent =
+          "Extraia o ZIP e abra Jogar_no_Windows.bat ou execute python iniciar.py para jogar.";
+      }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
